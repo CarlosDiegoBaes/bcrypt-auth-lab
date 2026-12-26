@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>bcrypt auth lab</title>
+    <meta name="description" content="A login service that replaces outdated password records with bcrypt when people sign in.">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" type="module"></script>
+  </head>
+  <body>
+    <main data-loading>
+      <section class="desk" aria-label="Account">
+        <header>
+          <p class="name">bcrypt auth lab</p>
+          <nav aria-label="Main">
+            <a href="#demo" data-lab>Upgrade demo</a>
+            <a href="#sign-in">Sign in</a>
+            <a href="#create">Create account</a>
+          </nav>
+        </header>
+
+        <form class="view" id="demo" method="post" novalidate hidden>
+          <h1 tabindex="-1">Upgrade old password hashes at sign-in</h1>
+          <p class="lede">A hash is the scrambled copy of your password that a site keeps. If thieves steal it, they guess until one matches. bcrypt makes each guess slow on purpose.</p>
+          <figure>
+            <img src="images/one-of-thousands.webp" width="1346" height="673" alt="One amber glass bead in front of a wall of pale ones.">
+            <figcaption>One step of work per guess, or thousands. AI-generated image.</figcaption>
+          </figure>
+          <fieldset>
+            <legend>Make a sample account with an old hash</legend>
+            <label class="choice"><input type="radio" name="record" value="sha256" checked> <span>SHA-256<small>Fast to guess. No salt, so the same password gives the same hash.</small></span></label>
+            <label class="choice"><input type="radio" name="record" value="bcrypt-10"> <span>bcrypt, cost 10<small>Slow to guess, but below today's setting.</small></span></label>
+          </fieldset>
+          <p class="message" role="alert"></p>
+          <button class="primary">Create sample account</button>
+        </form>
+
+        <form class="view" id="sign-in" method="post" novalidate hidden>
+          <h1 tabindex="-1">Sign in</h1>
+          <p class="lede" id="sign-in-note"></p>
+          <label for="login-username">Username</label>
+          <input id="login-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32">
+          <div class="label-row">
+            <label for="login-password">Password</label>
+            <button type="button" class="reveal" aria-controls="login-password">Show password</button>
+          </div>
+          <input id="login-password" name="password" type="password" autocomplete="current-password">
+          <p class="message" role="alert"></p>
+          <button class="primary">Sign in</button>
+        </form>
+
+        <form class="view" id="create" method="post" novalidate hidden>
+          <h1 tabindex="-1">Create account</h1>
+          <label for="new-username">Username</label>
+          <input id="new-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" aria-describedby="username-rule">
+          <p class="rule" id="username-rule">3 to 32 letters, numbers, dots, dashes or underscores.</p>
+          <div class="label-row">
+            <label for="new-password">Password</label>
+            <button type="button" class="reveal" aria-controls="new-password">Show password</button>
+          </div>
+          <input id="new-password" name="password" type="password" autocomplete="new-password" aria-describedby="password-rule">
+          <p class="rule" id="password-rule"></p>
+          <p class="message" role="alert"></p>
+          <button class="primary">Create account</button>
+        </form>
+
+        <section class="view" id="signed-in" hidden>
+          <h1 tabindex="-1">Signed in</h1>
+          <p class="lede" id="signed-in-note"></p>
+          <button type="button" class="primary" id="again">Sign in again</button>
+          <p class="next" data-lab><a href="#demo">Try another old hash</a></p>
+        </section>
+      </section>
+
+      <section class="record" aria-labelledby="record-title">
+        <div class="record-text" role="status">
+          <h2 id="record-title">Every guess costs work</h2>
+          <p id="record-detail"></p>
+        </div>
+        <canvas id="field" role="img" aria-label="Loading"></canvas>
+        <dl>
+          <div><dt>Work per guess</dt><dd id="record-work">&nbsp;</dd></div>
+          <div><dt>Stored as</dt><dd id="record-scheme">&nbsp;</dd></div>
+        </dl>
+        <p class="key" id="record-key"></p>
+      </section>
+    </main>
+    <noscript><p class="noscript">This page needs JavaScript to talk to the login service.</p></noscript>
+  </body>
+</html>

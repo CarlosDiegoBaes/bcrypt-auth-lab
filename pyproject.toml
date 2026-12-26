@@ -1,0 +1,35 @@
+[project]
+name = "bcrypt-auth-lab"
+version = "0.1.0"
+description = "Login service that upgrades outdated password hashes at sign-in"
+requires-python = ">=3.12"
+dependencies = ["bcrypt==5.1.0", "fastapi==0.168.5", "uvicorn==0.58.0"]
+
+[project.optional-dependencies]
+dev = ["httpx==0.29.0", "mypy==2.5.0", "pip-audit==2.10.1", "pytest==9.2.0", "ruff==0.17.8"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["app"]
+
+[tool.setuptools.package-data]
+app = ["static/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+strict = true
+packages = ["app"]
