@@ -1,4 +1,4 @@
-# Design notes (planning — implementation TODO)
+# Design notes
 ## Architecture
 Client → API (register/login) → PasswordService (hash, verify, needs_rehash) → UserStore (SQLite). Benchmark is a separate script.
 
@@ -22,9 +22,14 @@ Client → API (register/login) → PasswordService (hash, verify, needs_rehash)
 - **Continuous integration:** GitHub Actions runs lint, pytest and dependency vulnerability checks on pushes and pull requests, including migration and rate-limit regression tests.
 - **Benchmark evidence:** record hardware, Python/library versions, KDF parameters, repetitions, median and p95 latency, and throughput. Publish CSV results and labeled charts; separate measured local results from hypothetical attacker estimates. Measure the effect of concurrent requests on latency and resource usage.
 
+## Decisions
+1. **FastAPI**, with synchronous routes so bcrypt runs in worker threads.
+2. **Cost 12** for now, about 240 ms per check on the build machine. The Phase 2 benchmark should confirm or change it.
+3. **Passwords over 72 bytes are refused.** Pre-hashing avoids the limit but adds its own pitfalls, such as null bytes and reused hashes.
+4. **New passwords need 15 characters**, following NIST SP 800-63B-4 for sign-in with a password alone.
+5. **The cost can only go up.** The app will not start below the highest stored cost, because slower records would stand out by timing.
+6. **If saving an upgrade fails, the sign-in still works.** The upgrade is tried again next time.
+
 ## Open questions for Diego
-1. Flask or FastAPI?
-2. Target verify time / cost factor after benchmarking?
-3. How to handle >72-byte passwords (reject vs pre-hash, and pre-hash pitfalls)?
-4. Add a pepper? Where would it be stored?
-5. Migrate to Argon2id eventually, and how?
+1. Add a pepper? Where would it be stored?
+2. Migrate to Argon2id eventually, and how?
