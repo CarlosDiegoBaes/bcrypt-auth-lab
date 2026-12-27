@@ -73,3 +73,7 @@ A1 to A10 pass, with 66 tests plus a live run. A4 was also checked by the clock:
 Three research agents, a second rendered prototype, extra judges, further rounds, a second image generator, professional reference photos and the automatic image gate.
 
 Full evidence: [.mocha/](../.mocha).
+
+## Afterwards: diagrams
+
+The [project diagrams](DIAGRAMS.md) were added a day later, drawn from the finished code. They follow the Project Setter templates on KISS's `experiment/unslop` branch. The build itself used KISS `main`, which does not have them.

@@ -60,6 +60,7 @@ I built this with Claude Code using two workflows I made. Claude wrote the code.
 | [KISS](https://github.com/CarlosDiegoBaes/kiss) | Backend | A forged header could dodge the per-client limit, and no test noticed when the unknown-user protection was removed |
 | [Iced mocha](https://github.com/CarlosDiegoBaes/iced-mocha) | Interface | Newcomers could not tell what the page was for, and the headline wrongly said passwords get stronger (only the stored hash does) |
 
+- [Diagrams](docs/DIAGRAMS.md): architecture, sign-in sequence, trust boundaries and more
 - [Build log](docs/BUILD-LOG.md): each step, what the reviews found, and what was skipped
 - [.mocha/](.mocha): the design brief, the quality bar set before building, and the results
 
